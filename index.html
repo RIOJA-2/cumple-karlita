@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️Feliz Cumpleaños❤️</title>
+
+<link href="https://fonts.googleapis.com/css?family=Lato:300,400" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Lato',sans-serif;
+overflow-x:hidden;
+overflow-y:auto;
+background:linear-gradient(270deg,#ffd6ec,#ffe0ef,#ffc1e3);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+@keyframes bg{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+/* MODAL */
+#modalOverlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(255,224,239,0.95);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+#modalBox{
+background:#fff0fa;
+padding:2em;
+border-radius:20px;
+text-align:center;
+}
+#modalBtn{
+background:#ff69b4;
+border:none;
+padding:10px 30px;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+/* CONTENIDO */
+#mainContent{
+display:none;
+text-align:center;
+padding-bottom:50px;
+}
+
+/* TITULO */
+h1{
+margin-top:20px;
+color:#d63384;
+}
+
+/* PASTEL */
+.cake{
+margin-top:30px;
+opacity:0;
+transform:translateY(-200px);
+transition:all 1s cubic-bezier(.2,.8,.2,1);
+}
+
+/* VELAS */
+.candle{
+position:absolute;
+opacity:0;
+transform:translateY(-150px);
+transition:all .8s cubic-bezier(.2,.8,.2,1);
+}
+#candle2{left:40%;top:96px;}
+#candle5{left:50%;top:96px;}
+
+.flame{
+width:12px;
+height:18px;
+background:radial-gradient(circle,orange,yellow);
+border-radius:50%;
+margin:auto;
+animation:flame 1s infinite alternate;
+box-shadow:0 0 15px orange;
+}
+@keyframes flame{
+from{transform:scale(1)}
+to{transform:scale(1.4)}
+}
+
+/* CARRUSEL */
+#carrusel img{
+width:260px;
+border-radius:15px;
+margin-top:20px;
+transition:opacity .5s,transform 6s;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* MENSAJE */
+#mensaje{
+max-width:650px;
+margin:auto;
+margin-top:30px;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+color:#d63384;
+background:rgba(255,255,255,0.75);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+white-space:pre-line;
+line-height:1.7;
+font-size:1.1em;
+}
+
+/* BOTON */
+#musicBtn{
+margin-top:15px;
+background:#ff69b4;
+color:white;
+border:none;
+padding:8px 20px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* CORAZONES */
+.heart{
+position:fixed;
+color:#ff4da6;
+font-size:18px;
+animation:fall linear infinite;
+opacity:.7;
+}
+@keyframes fall{
+to{transform:translateY(100vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="modalOverlay">
+<div id="modalBox">
+<h2>Presiona para comenzar 🎁</h2>
+<button id="modalBtn">Entrar</button>
+</div>
+</div>
+
+<audio id="audio" loop>
+<source src="musica.mp3">
+</audio>
+
+<div id="mainContent">
+
+<h1>
+❤️Feliz cumpleaños❤️ <br>
+<span id="nombre"></span>
+</h1>
+
+<div class="cake" id="cake">
+<svg width="260" height="200">
+
+<ellipse cx="130" cy="150" rx="110" ry="25" fill="#ff8fcf"/>
+<rect x="20" y="110" width="220" height="40" rx="20" fill="#ff8fcf"/>
+
+<ellipse cx="130" cy="110" rx="90" ry="20" fill="#ff69b4"/>
+<rect x="40" y="80" width="180" height="35" rx="20" fill="#ff69b4"/>
+
+<ellipse cx="130" cy="80" rx="70" ry="18" fill="#ff4da6"/>
+<rect x="60" y="55" width="140" height="30" rx="20" fill="#ff4da6"/>
+
+</svg>
+</div>
+
+<!-- VELA 2 -->
+<div class="candle" id="candle2">
+<svg width="40" height="70">
+<path d="M10 10 Q30 0 30 20 Q10 40 30 60" stroke="white" stroke-width="6" fill="none"/>
+</svg>
+<div class="flame"></div>
+</div>
+
+<!-- VELA 5 -->
+<div class="candle" id="candle5">
+<svg width="40" height="70">
+<path d="M30 10 H10 V30 H30 Q10 50 30 60" stroke="white" stroke-width="6" fill="none"/>
+</svg>
+<div class="flame"></div>
+</div>
+
+<div id="carrusel">
+<img id="img">
+</div>
+
+<button id="musicBtn">🔊 Música</button>
+
+<div id="mensaje"></div>
+
+</div>
+
+<script>
+const nombre="MI KARLITA";
+
+const images=["FOTO1.jpg","FOTO2.jpg","FOTO3.jpg"];
+
+const mensajeTexto=`Hoy celebramos tus 25, pero yo celebro algo mucho más grande🥹❤️ la suerte de tenerte en mi vida.
+Eres esa mezcla perfecta entre ternura, locura y luz… la que me hace reír cuando menos lo espero, la que convierte días normales en recuerdos inolvidables, y la que sin darse cuenta, se volvió mi lugar favorito de todo el 🌎 
+
+Si pudiera pedir un deseo, no sería nada complicado… solo seguir coincidiendo contigo en esta vida, una y otra vez🥰❤️✨.
+
+Feliz cumpleaños, mi amor.
+Feliz cumpleaños a la mejor doctora de todo este 🌎.
+Feliz cumpleaños al amor de mi vida ❤️.
+Feliz cumpleaños a mi futura esposa 😍
+
+Prometo seguir haciéndote sonreír, hacerle muy feliz y jamás, jamás, JAMAS DEFRAUDARTE…  
+serás la mujer más feliz y te haré sonreír aunque sea con mis tonterías ❤️
+
+TE AMO UN CHINGO MI BELLA ESPOSA❤️✨🤏🏻`;
+
+const audio=document.getElementById("audio");
+const mensaje=document.getElementById("mensaje");
+const img=document.getElementById("img");
+
+document.getElementById("nombre").innerText=nombre;
+
+/* INICIO */
+modalBtn.onclick=()=>{
+modalOverlay.style.display="none";
+mainContent.style.display="block";
+audio.play().catch(()=>{});
+animar();
+};
+
+/* ANIMACION */
+function animar(){
+setTimeout(()=>{
+cake.style.opacity=1;
+cake.style.transform="translateY(0)";
+},300);
+
+setTimeout(()=>{
+candle2.style.opacity=1;
+candle2.style.transform="translateY(0)";
+},1200);
+
+setTimeout(()=>{
+candle5.style.opacity=1;
+candle5.style.transform="translateY(0)";
+},1800);
+
+setTimeout(()=>{
+escribirMensaje();
+},2600);
+}
+
+/* MENSAJE TIPO CARTA */
+function escribirMensaje(){
+let i=0;
+mensaje.style.opacity=1;
+mensaje.style.transform="translateY(0)";
+mensaje.innerHTML="";
+
+function escribir(){
+if(i<mensajeTexto.length){
+mensaje.innerHTML+=mensajeTexto.charAt(i);
+i++;
+setTimeout(escribir,20);
+}
+}
+escribir();
+}
+
+/* CARRUSEL */
+let i=0;
+img.src=images[0];
+setInterval(()=>{
+img.style.opacity=0;
+setTimeout(()=>{
+i=(i+1)%images.length;
+img.src=images[i];
+img.style.opacity=1;
+img.style.transform="scale(1.1)";
+},400);
+},3500);
+
+/* MUSICA */
+musicBtn.onclick=()=>{
+audio.paused?audio.play():audio.pause();
+};
+
+/* CORAZONES */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*4+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},400);
+</script>
+
+</body>
+</html>
